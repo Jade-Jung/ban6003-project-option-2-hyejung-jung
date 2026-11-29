@@ -1,0 +1,38 @@
+column_name,data_type,description,source,transformation_or_derivation,notes_or_concerns
+order_id,str,Unique identifier for each order,orders,Kept from the original orders table,Primary key of the order-level ABT
+customer_id,str,Customer record identifier associated with the order,orders,Kept from orders and used to join customers,Different from customer_unique_id
+order_status,str,Recorded status of the order,orders,Standardized to lowercase and removed extra spaces,"May include delivered, canceled, or other statuses"
+order_purchase_timestamp,datetime64[us],Date and time when the order was placed,orders,Converted to datetime,Used to calculate purchase timing
+order_approved_at,datetime64[us],Date and time when the order was approved,orders,Converted to datetime,May be missing for some orders
+order_delivered_carrier_date,datetime64[us],Date and time when the order was sent to the carrier,orders,Converted to datetime,May be missing for some orders
+order_delivered_customer_date,datetime64[us],Actual customer delivery date and time,orders,Converted to datetime,Unavailable for orders without recorded delivery
+order_estimated_delivery_date,datetime64[us],Estimated customer delivery deadline,orders,Converted to datetime,Used to evaluate delivery performance
+late_delivery,Int64,Indicator of whether the order was delivered late,orders,Derived from actual and estimated delivery dates,Main delivery outcome; confirm missing-value handling
+actual_delivery_days,float64,Number of days from purchase to actual delivery,orders,Calculated using purchase and actual delivery dates,Unavailable when actual delivery is missing
+estimated_delivery_days,float64,Number of days from purchase to estimated delivery,orders,Calculated using purchase and estimated delivery dates,Represents the estimated delivery window
+delivery_delay_days,float64,Difference between actual and estimated delivery timing,orders,Calculated from actual and estimated delivery dates,Positive values generally indicate late delivery
+customer_unique_id,str,Identifier used to recognize the same customer across orders,customers,Joined using customer_id,Useful for identifying repeat customers
+customer_zip_code_prefix,string,Five-digit customer ZIP code prefix,customers,Standardized as a five-character string,Used to join geographic information
+customer_city,str,City associated with the customer,customers,Joined using customer_id,Useful for geographic comparisons
+customer_state,str,State associated with the customer,customers,Standardized to uppercase,Useful for regional delivery analysis
+geolocation_zip_code_prefix,string,ZIP code prefix matched to geographic information,geolocation,Joined using customer_zip_code_prefix,May be missing for unmatched ZIP codes
+customer_lat,float64,Representative latitude for the customer's ZIP prefix,geolocation,Renamed from geolocation_lat,Approximate ZIP-level location
+customer_lng,float64,Representative longitude for the customer's ZIP prefix,geolocation,Renamed from geolocation_lng,Approximate ZIP-level location
+customer_geo_source_records,float64,Number of geographic source records for the ZIP prefix,geolocation,Renamed from geolocation_records,Describes geographic data coverage
+item_count,float64,Number of item records in the order,order_items,Counted item records by order_id,May indicate order size
+total_item_price,float64,Total price of items in the order,order_items,Summed item prices by order_id,Excludes freight charges
+total_freight,float64,Total freight charges for the order,order_items,Summed freight values by order_id,Represents shipping charges
+unique_products,float64,Number of distinct products in the order,order_items,Counted distinct product_id values by order_id,Measures product variety
+unique_sellers,float64,Number of distinct sellers in the order,order_items,Counted distinct seller_id values by order_id,May reflect fulfillment complexity
+total_order_value,float64,Total item price including freight charges,order_items,Calculated from total_item_price and total_freight,Compare with total_payment for consistency
+total_payment,float64,Total recorded payment amount for the order,order_payments,Summed payment_value by order_id,May differ from total_order_value
+payment_count,int64,Number of payment records associated with the order,order_payments,Counted payment records by order_id,Multiple payments may exist for one order
+max_installments,int64,Maximum installment count for the order,order_payments,Calculated maximum payment_installments by order_id,Not the sum of installments
+payment_type_count,int64,Number of distinct payment methods used,order_payments,Counted distinct payment_type values by order_id,An order may have multiple payment types
+avg_review_score,float64,Average customer review score for the order,order_reviews,Calculated mean review_score by order_id,Post-purchase information; not a purchase-time predictor
+review_count,float64,Number of review records for the order,order_reviews,Counted review records by order_id,May be missing when no review is matched
+min_review_score,float64,Lowest review score recorded for the order,order_reviews,Calculated minimum review_score by order_id,Useful when multiple reviews exist
+max_review_score,float64,Highest review score recorded for the order,order_reviews,Calculated maximum review_score by order_id,Useful when multiple reviews exist
+purchase_month,int32,Month when the order was purchased,orders,Extracted month from order_purchase_timestamp,Values range from 1 to 12
+purchase_dayofweek,int32,Day of the week when the order was purchased,orders,Extracted weekday from order_purchase_timestamp,Monday = 0 and Sunday = 6
+high_review_score,Int64,Indicator of whether the average review score is at least 4,order_reviews,Derived from avg_review_score using a threshold of 4,Secondary review outcome; unavailable without a review
