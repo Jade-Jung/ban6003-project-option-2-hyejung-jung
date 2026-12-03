@@ -7,7 +7,7 @@ order_approved_at,datetime64[us],Date and time when the order was approved,order
 order_delivered_carrier_date,datetime64[us],Date and time when the order was sent to the carrier,orders,Converted to datetime,May be missing for some orders
 order_delivered_customer_date,datetime64[us],Actual customer delivery date and time,orders,Converted to datetime,Unavailable for orders without recorded delivery
 order_estimated_delivery_date,datetime64[us],Estimated customer delivery deadline,orders,Converted to datetime,Used to evaluate delivery performance
-late_delivery,Int64,Indicator of whether the order was delivered late,orders,Derived from actual and estimated delivery dates,Main delivery outcome; confirm missing-value handling
+late_delivery,Int64,Binary indicator of late delivery,orders,1 if actual delivery timestamp exceeds the estimated delivery timestamp; otherwise 0 for eligible orders,Defined only for delivered orders with both delivery dates; missing otherwise
 actual_delivery_days,float64,Number of days from purchase to actual delivery,orders,Calculated using purchase and actual delivery dates,Unavailable when actual delivery is missing
 estimated_delivery_days,float64,Number of days from purchase to estimated delivery,orders,Calculated using purchase and estimated delivery dates,Represents the estimated delivery window
 delivery_delay_days,float64,Difference between actual and estimated delivery timing,orders,Calculated from actual and estimated delivery dates,Positive values generally indicate late delivery
