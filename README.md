@@ -1,3 +1,27 @@
+# Predicting Late Deliveries in Olist E-Commerce
+
+**Author:** Hyejung Jung  
+**Course:** BAN 6003  
+**Date:** December 2026
+
+## Final Project Deliverables
+
+This project analyzes late delivery risk in the Olist e-commerce marketplace and provides data-driven recommendations for fulfillment and supply chain operations.
+
+| Deliverable | Description |
+|---|---|
+| [Final Business Report](reports/final_report.md) | Business findings and operational recommendations |
+| [Final Notebook](notebooks/olist_project_starter.ipynb) | Complete analysis, code, and results |
+| [HTML Report](reports/olist_project_starter.html) | HTML version of the final notebook |
+| [Final ABT](outputs/olist_final_abt.csv) | Final analytical dataset |
+| [Data Dictionary](outputs/olist_data_dictionary.csv) | Variable definitions and documentation |
+| [Model Metrics](outputs/olist_model_metrics.csv) | Model performance comparison |
+| [Regional Summary](outputs/olist_state_delivery_summary.csv) | Geographic delivery performance |
+| [SQL Validation](outputs/sql_results/olist_abt_validation.csv) | Database validation results |
+
+---
+
+## Original Project Guidelines
 # BAN 6003 Final Project Option 2: Olist E-Commerce Orders
 
 **BAN 6003: Data Management and Analytics Integration**  
